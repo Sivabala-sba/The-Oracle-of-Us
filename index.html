@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Oracle of Us</title>
+    <!-- Link to external CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Canvas element dedicated to the interactive particle and star burst system -->
+    <canvas id="fxCanvas"></canvas>
+
+    <header>
+        <h1>The Cosmic Oracle</h1>
+        <div class="streak-badge">Mystical Streak: <span id="streakCount">1</span> Days</div>
+    </header>
+
+    <!-- NEW SECTION: REAL-TIME COSMIC WEATHER MONITOR -->
+    <div id="weatherWidget" class="streak-badge" style="display: none; margin: 10px auto; max-width: 340px; border-radius: 15px; padding: 10px 20px; text-align: center; font-family: 'Georgia', serif; line-height: 1.4; animation: fadeInCpu 0.5s ease forwards;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 4px;">
+            <span id="weatherIcon" style="font-size: 1.3rem;">✨</span>
+            <span id="weatherTemp" style="font-weight: bold; color: var(--text-accent);">--°C</span>
+            <span id="weatherCity" style="opacity: 0.9; font-size: 0.9rem;">Gathering cosmic atmosphere...</span>
+        </div>
+        <p id="weatherMessage" style="font-size: 0.8rem; font-style: italic; margin-top: 4px; border-top: 1px dashed var(--glass-border); padding-top: 4px; opacity: 0.85;"></p>
+    </div>
+
+    <div class="container">
+        <div class="card" id="oracleCard" onclick="revealFortune()">
+            
+            <!-- CARD FRONT: CRYSTAL BALL INTERACTIVE FACE -->
+            <div class="card-face card-front">
+                <p class="instruction-text">"Look into the sphere, focus your mind on us, and tap when you are ready to see what the cosmos holds today..."</p>
+                
+                <div class="crystal-ball-wrapper">
+                    <div class="crystal-ball"></div>
+                    <div class="crystal-ball-stand"></div>
+                </div>
+
+                <p class="action-prompt" id="promptText">Tap to consult the stars</p>
+            </div>
+
+            <!-- CARD BACK: THE EXCLUSIVE REVEAL FACE -->
+            <div class="card-face card-back">
+                <div class="cosmic-icon">✦ 🔮 ✦</div>
+                <div class="fortune-text" id="fortuneDisplay">Loading your cosmic alignment...</div>
+                <div class="action-item" id="actionDisplay">Your cosmic duty awaits.</div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- NEW SECTION: THE VISION POOL FOR STORIES -->
+    <section class="vision-pool-section" style="text-align: center; margin: 40px auto 20px auto; max-width: 380px; z-index: 10;">
+        <h2 style="font-size: 1.2rem; color: var(--text-accent); letter-spacing: 2px; margin-bottom: 12px; text-shadow: var(--text-glow);">✦ The Vision Pool ✦</h2>
+        <p style="font-size: 0.85rem; font-style: italic; opacity: 0.7; margin-bottom: 15px; padding: 0 10px;">When the miles feel long, tap the pool to dream up a random moment with me...</p>
+        
+        <div id="storyContainer" style="background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px; padding: 25px; backdrop-filter: blur(10px); min-height: 100px; display: none; margin-bottom: 15px; text-align: left; box-shadow: inset 0 0 20px rgba(179, 136, 255, 0.05); animation: fadeInUp 0.6s ease forwards;">
+            <p id="storyContent" style="font-size: 0.95rem; line-height: 1.6; font-style: italic; color: #e2dbf0; margin-bottom: 15px;"></p>
+            <span id="storyTag" style="font-size: 0.75rem; color: var(--text-accent); text-transform: uppercase; letter-spacing: 1px; border: 1px solid rgba(214, 175, 55, 0.3); padding: 3px 8px; border-radius: 10px;">✨ Scenario</span>
+        </div>
+
+        <button onclick="conjureStory()" style="background: linear-gradient(135deg, #6200ea 0%, #b388ff 100%); border: none; color: white; padding: 10px 24px; border-radius: 25px; font-size: 0.85rem; letter-spacing: 1px; cursor: pointer; box-shadow: 0 4px 15px rgba(98, 0, 234, 0.3); transition: all 0.3s ease;">
+            Gaze into a Moment
+        </button>
+    </section>
+
+    <footer>
+        <!-- Milestone Rewards Banner (Dynamically Unlocked via Streaks) -->
+        <div class="streak-reward-banner" id="rewardBanner">
+            ✨ <strong>Milestone Unlocked!</strong> Show this screen to me right now for a premium customized date night wrapper! ✨
+        </div>
+        <!-- Infinite Affection Override for Bad Days -->
+        <button class="btn-emergency" onclick="triggerEmergencyMode(event)">In case of a bad day, break glass</button>
+        <!-- ROMANTIC COPYRIGHT LINE -->
+        <p style="font-size: 0.75rem; opacity: 0.6; letter-spacing: 1px; font-style: italic; margin-bottom: 5px; text-align: center;">
+            © 2026. Made with infinite love. Handcrafted for Shreya, the ruler of my cosmos.
+        </p>
+    </footer>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
